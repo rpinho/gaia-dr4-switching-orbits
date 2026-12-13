@@ -1,5 +1,7 @@
 # Hypothetical planets that take turns orbiting two suns: switching orbits across Gaia DR4 binaries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146483.svg)](https://doi.org/10.5281/zenodo.25146483)
+
 The question: in which real binary stars could a hypothetical planet (a massless test particle in a simple model) loop
 around one star and then the other, n turns around one and m around the other in each repeat, on a stable orbit? The n and m
 are summed over the visits in one repeat.
