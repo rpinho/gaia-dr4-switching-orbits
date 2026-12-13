@@ -1,6 +1,6 @@
 # LAUNCH_FACTS: switching orbits across Gaia DR4 binaries (for Astra)
 
-Status: RELEASED 2026-12-13, v1.0.1 the same day. Repo https://github.com/rpinho/gaia-dr4-switching-orbits · DOI https://doi.org/10.5281/zenodo.25146483 (all versions 10.5281/zenodo.25146482). Blind AI referee: R1 REJECT, R2 REVISE, R3 REVISE with no fatal issue; R3 edits applied and not re-audited. Nothing posted on X. Every number below comes from REPORT.md and out/verified_*.csv.
+Status: RELEASED 2026-12-13, v1.0.1 the same day. Repo https://github.com/rpinho/gaia-dr4-switching-orbits · DOI https://doi.org/10.5281/zenodo.25146482 (all versions; v1.0.1 = 10.5281/zenodo.25147127). Blind AI referee: R1 REJECT, R2 REVISE, R3 REVISE with no fatal issue; R3 edits applied and not re-audited. Nothing posted on X. Every number below comes from REPORT.md and out/verified_*.csv.
 
 ## One sentence
 Shane Ross showed a hypothetical planet that loops 3 times around one star of HD 18195 and 4 times around the other; we searched all Gaia DR4 binaries for stable orbits like that and found them in 198, though the HD 18195 ones we found are unstable.
