@@ -167,3 +167,12 @@ Everything below is post-referee correction; no definition of switching, stabili
    (OrbitalAlternative) are fitted and enter the 1-sigma test. ROBUST-row picks are labelled "e = 0".
 4. Mass metadata (flag, m1_ref, flux-ratio bounds) are joined on the adopted combination method, not the first record.
 5. The A8 evidence figure is labelled as the historical pre-A8 pipeline, not a FREEZE §3 run.
+
+## A11c (2026-12-13): release corrections after a clean-room confirmation pass (v1.0.1)
+
+A short clean-room check of the A11b items reproduced every headline number (224 rows / 198 binaries; headline 142 / 20 /
+110 / 10, max 61%; 36 circular by assumption; 20 higher e; 209 rows / 183 binaries STABLE from both crossings). It found
+products not regenerated after A11b: out/families.csv and the out/fig_atlas_map.png legend still showed 61 LONG-LIVED and the
+two dropped nodes; both are regenerated from out/atlas_SL_A10.parquet (151 STABLE, 59 LONG-LIVED, 62 family keys). Also
+corrected: the higher-e group has 16 (not 17) binaries STABLE from both crossings; LAUNCH_FACTS gives the pooled control
+median (6.4); REPORT notes that the intermediate out/atlas_a10_all.parquet predates the cyclic counter. No result changes.

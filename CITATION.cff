@@ -16,7 +16,7 @@ abstract: >-
   no planet is claimed.
 type: dataset
 repository-code: "https://github.com/rpinho/gaia-dr4-switching-orbits"
-version: "1.0.0"
+version: 1.0.1
 authors:
   - family-names: Pinho
     given-names: Ricardo

@@ -96,6 +96,8 @@ above 1e-6, so they are not a denominator of distinct switching orbits.
   autonomous, and the round-2 referee found one STABLE N=3 node (mu = 0.44) whose rotating orbit already closes after 1.5
   binary periods (2:2 inertial on that primitive cycle). No verified circular row has such a fractional return.
 - Map: out/fig_atlas_map.png. Family labels (seed keys, not proven connected families): out/families.csv.
+  out/atlas_a10_all.parquet is the intermediate table from script 16 and carries the counts from before the A11b cyclic
+  reset; script 16b recounts every retained node with the current counter, and the final tables use those counts.
 
 ## Control: HD 18195 (passes on existence)
 
@@ -141,7 +143,7 @@ See CONTROL.md.
   |---|---|---|---|---|---|
   | **Headline: fitted e (including zero estimates) consistent with <= 0.02 within 1 sigma** | **142** | 20 | 110 | 10 | 131 |
   | Circular by assumption (DR4 Circular subtype, e not fitted) | 36 | 2 | 25 | 0 | 36 |
-  | Fitted e above 0.02 beyond 1 sigma (up to 0.108) | 20 | 2 | 13 | 2 | 17 |
+  | Fitted e above 0.02 beyond 1 sigma (up to 0.108) | 20 | 2 | 13 | 2 | 16 |
 
   The headline and the "most striking" picks use the first group only. Circular-subtype solutions are run at e = 0, so their
   stability depends on an eccentricity DR4 did not fit. Zero estimates with an uncertainty (OrbitalAlternative solutions)

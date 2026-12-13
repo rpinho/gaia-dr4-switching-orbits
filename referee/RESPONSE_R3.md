@@ -37,3 +37,7 @@ the changes below have not been independently re-audited.
 - S1 is given (358 of 558), and the A8 evidence figure is labelled as the historical pre-A8 pipeline.
 - REPORT now says "720,771 stored rows" and "cleared STABLE-node follow-up", and labels the control median as the median of
   per-record medians.
+
+## Confirmation pass (after release of v1.0.0)
+A clean-room check (referee/CONFIRM_REPORT_R3.md) reproduced all headline counts and found stale derived products: the family
+table and map legend, one subtotal and one label. They are fixed in v1.0.1 (amendment A11c).
