@@ -1,0 +1,11 @@
+| Pick | Gaia DR4 source_id | d (pc) | G | DR4 solution | e (DR4 +- 1 sigma) | P_bin (d) | orbit (inertial; Ross) | period (d) | class | model HZ time (both lit) | model S range (S_sun) | REBOUND 1,000 P_bin | tilt ~1 deg |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| headline group: closest | 6609340148918886144 | 34 | 10.0 | AstroSpectroSB1, Elliptical, sig 90 | 0.018 +- 0.010 | 54.7 | 4:5; 4:6 | 109 | STABLE | 0% (0%) | 2.96-463 | survived, MEGNO 2.0 | survives |
+| headline group: brightest | 3882523343207286144 | 138 | 6.4 | AstroSpectroSB1, Elliptical, sig 62 | 0.011 +- 0.003 | 103.5 | 4:5; 4:6 | 207 | STABLE | 0% (0%) | 74.14-13,104 | survived, MEGNO 2.0 | survives |
+| headline group: most loops (n+m) | 65074286452776448 | 217 | 14.6 | OrbitalAlternative, sig 7 | 0 +- 0.0115 | 4452.6 | 10:10; 8:12 | 17,810 | STABLE | 1% (3%) * | 0.00-1 | survived, MEGNO 4.5 | survives |
+| headline group: most time in model HZ | 156986384725473152 | 125 | 12.0 | AstroSpectroSB1, Elliptical, sig 809 | 0.021 +- 0.002 | 677.2 | 4:5; 4:6 | 1,354 | STABLE | 61% (61%) | 0.34-98 | survived, MEGNO 2.0 | survives |
+| ROBUST rows, FREEZE rule: closest (e = 0) | 2168493842042327296 | 56 | 16.6 | OrbitalAlternative, sig 9 | 0 +- 0.0006 | 7.3 | 5:5; 4:5 | 15 | STABLE | 28% (0%) * | 0.28-548 | survived, MEGNO 3.8 | survives |
+| ROBUST rows, FREEZE rule: brightest (e = 0) | 790631156243014272 | 214 | 9.3 | Orbital, Circular, sig 152 | 0, not fitted | 214.9 | 10:10; 8:12 | 860 | STABLE | 0% (0%) | 5.10-1,200 | survived, MEGNO 4.9 | survives |
+| ROBUST rows, FREEZE rule: most loops (e = 0) | 2378292068046417024 | 110 | 11.5 | Orbital, Circular, sig 96 | 0, not fitted | 74.7 | 10:10; 8:12 | 299 | STABLE | 6% (0%) * | 0.89-175 | survived, MEGNO 4.6 | survives |
+| exact LONG-LIVED rows: nearest | 2892857222015436160 | 122 | 11.6 | AstroSpectroSB1, Elliptical, sig 1286 | 0.023 +- 0.001 | 1393.7 | 4:5; 4:6 | 2,787 | LONG-LIVED | 36% (36%) | 0.14-40 | survived, MEGNO 15.6 | lost at 826 P_bin |
+| fitted e above 0.02: highest e | 903119407739469696 | 191 | 8.3 | AstroSpectroSB1, Elliptical, sig 65 | 0.108 +- 0.027 | 771.5 | 3:4; 4:4 | 1,543 | STABLE | 0% (0%) | 1.19-157 | survived, MEGNO 2.0 | survives |

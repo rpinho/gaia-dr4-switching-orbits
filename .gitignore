@@ -1,0 +1,3 @@
+data/catalog_clean.parquet
+__pycache__/
+.venv/

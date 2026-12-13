@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this catalog, please cite it as below, and credit Shane Ross for the idea and ESA Gaia DR4 for the data."
+title: "Switching periodic orbits for hypothetical test particles across Gaia DR4 binaries"
+abstract: >-
+  Integer-period periodic orbits of a massless test particle that loop around
+  both stars of a binary, in the planar elliptic restricted three-body problem,
+  continued from circular-problem seeds and mapped onto Gaia DR4 binaries with
+  masses. 151 stable switching orbit nodes were found (binary eccentricity up to
+  0.10); 224 orbits in 198 DR4 binaries remain stable and clear of both stars
+  when recomputed at the binaries' own nominal elements, 142 of the binaries
+  with a fitted eccentricity consistent with 0.02 or less. The HD 18195 control
+  (Ross's 3:4, 203-day example) has 3:4 orbits, all unstable among those found.
+  Idea: Shane Ross. Produced by AI agents under the author's direction and
+  checked by a blind clean-room referee. Not peer-reviewed. Hypothetical orbits;
+  no planet is claimed.
+type: dataset
+repository-code: "https://github.com/rpinho/gaia-dr4-switching-orbits"
+version: "1.0.0"
+authors:
+  - family-names: Pinho
+    given-names: Ricardo
+    orcid: "https://orcid.org/0009-0006-2744-2599"
+license: CC-BY-4.0
+keywords:
+  - restricted three-body problem
+  - elliptic restricted three-body problem
+  - periodic orbits
+  - binary stars
+  - circumbinary
+  - Gaia DR4
+  - cyclers
