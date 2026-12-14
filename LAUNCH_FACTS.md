@@ -1,6 +1,6 @@
 # LAUNCH_FACTS: switching orbits across Gaia DR4 binaries (for Astra)
 
-Status: RELEASED 2026-12-13, v1.0.1 the same day, v1.0.2 (A12) 2026-12-14. Repo https://github.com/rpinho/gaia-dr4-switching-orbits · DOI https://doi.org/10.5281/zenodo.25146482 (all versions; v1.0.1 = 10.5281/zenodo.25147127). Blind AI referee: R1 REJECT, R2 REVISE, R3 REVISE with no fatal issue; R3 edits and A12 amendment applied and not re-audited. Every number below comes from REPORT.md, out/verified_*.csv, and out/hd18195_ross_cycler_A12.json.
+Status: RELEASED 2026-12-13, v1.0.1 the same day, v1.0.2 (A12) 2026-12-14. Repo https://github.com/rpinho/gaia-dr4-switching-orbits · DOI https://doi.org/10.5281/zenodo.25146482 (all versions; v1.0.2 = 10.5281/zenodo.25211103, v1.0.1 = 10.5281/zenodo.25147127). Blind AI referee: R1 REJECT, R2 REVISE, R3 REVISE with no fatal issue; R3 edits and A12 amendment applied and not re-audited. Every number below comes from REPORT.md, out/verified_*.csv, and out/hd18195_ross_cycler_A12.json.
 
 ## One sentence
 Dr. Shane Ross (Virginia Tech) showed a hypothetical planet in HD 18195 on a linearly stable (3,4) cycler (3 loops around star A, 4 around star B, 2:1 binary period ratio); we confirmed its stability in both the ERTBP and full three-body problem and searched all Gaia DR4 binaries for similar stable switching orbits, finding them in 198 binaries.
