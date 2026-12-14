@@ -1,0 +1,138 @@
+{
+  "system": "HD 18195 = HIP 13564 = Gaia DR4 5079466201014220160",
+  "credit": "Initial conditions shared by Dr. Shane Ross (Virginia Tech), Dec 2026.",
+  "ross_exact": {
+    "label": "ross_exact",
+    "mu": 0.175379,
+    "e": 0.08912617510407744,
+    "x0": -0.8716723892202598,
+    "vy0": 0.11057742936958961,
+    "newton_ok": true,
+    "closure": 8.191683442682063e-12,
+    "k1": 1.8714170053093784,
+    "k2": 0.6881124580734436,
+    "k_complex": false,
+    "trz": -1.8024932823233897,
+    "lmax": 1.000000000117698,
+    "lin_stable_2d": true,
+    "lin_stable_3d": true,
+    "winding_A_rot": 2.99999999999363,
+    "winding_B_rot": 3.9999999999973856,
+    "visit_counts_A8": {
+      "v_status": 0,
+      "cA_syn": 3,
+      "cB_syn": 4,
+      "cA_in": 3,
+      "cB_in": 4,
+      "maxA_syn": 3.0313386904093473,
+      "maxB_syn": 4.037290509322875,
+      "visitsA": 1,
+      "visitsB": 1,
+      "rossA": 4,
+      "rossB": 4,
+      "count_margin": 0.031338690409347336,
+      "switch_A8": true
+    },
+    "surv_f0_10k": [
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909
+    ],
+    "surv_fhalf_10k": [
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909
+    ],
+    "half_crossing": {
+      "x": 0.799411001222897,
+      "vy": -3.4147936470557827
+    }
+  },
+  "dr4_nominal_refined": {
+    "label": "dr4_nominal_refined",
+    "mu": 0.1754,
+    "e": 0.0892,
+    "x0": -0.8718672275760249,
+    "vy0": 0.11092575913935387,
+    "newton_ok": true,
+    "closure": 7.628689346894646e-12,
+    "k1": 1.8880875251744778,
+    "k2": 0.643231865160541,
+    "k_complex": false,
+    "trz": -1.799677210781407,
+    "lmax": 1.000000000112908,
+    "lin_stable_2d": true,
+    "lin_stable_3d": true,
+    "winding_A_rot": 2.9999999999938702,
+    "winding_B_rot": 3.9999999999974833,
+    "visit_counts_A8": {
+      "v_status": 0,
+      "cA_syn": 3,
+      "cB_syn": 4,
+      "cA_in": 3,
+      "cB_in": 4,
+      "maxA_syn": 3.0312914570656733,
+      "maxB_syn": 4.037256262053059,
+      "visitsA": 1,
+      "visitsB": 1,
+      "rossA": 4,
+      "rossB": 4,
+      "count_margin": 0.03129145706567327,
+      "switch_A8": true
+    },
+    "surv_f0_10k": [
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909
+    ],
+    "surv_fhalf_10k": [
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909,
+      9999.999999999909
+    ],
+    "half_crossing": {
+      "x": 0.7994312027181283,
+      "vy": -3.4179764550016256
+    }
+  },
+  "eccentricity_band": {
+    "step_de": 0.0001,
+    "n_continued": 60,
+    "e_min_continued": 0.089126,
+    "e_max_continued": 0.095026,
+    "stable_2d_e_range": [
+      0.089126,
+      0.089726
+    ],
+    "stable_2d_width": 0.0006,
+    "stable_3d_e_range": [
+      0.089126,
+      0.089726
+    ],
+    "stable_3d_width": 0.0006
+  },
+  "full_3body_earth_mass_8loops": {
+    "nloops": 8,
+    "binary_orbits": 16,
+    "days": 1621.808,
+    "eps": 1.96e-06,
+    "success": true,
+    "min_dist_A_a": 0.11924486862963639,
+    "min_dist_B_a": 0.022952573636929284,
+    "max_dist_bary_a": 1.0718764391499138
+  },
+  "full_3body_earth_mass_50loops": {
+    "nloops": 50,
+    "binary_orbits": 100,
+    "days": 10136.3,
+    "eps": 1.96e-06,
+    "success": true,
+    "min_dist_A_a": 0.11925076084360663,
+    "min_dist_B_a": 0.02295010211779736,
+    "max_dist_bary_a": 1.0718831533034543
+  }
+}

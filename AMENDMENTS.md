@@ -176,3 +176,24 @@ products not regenerated after A11b: out/families.csv and the out/fig_atlas_map.
 two dropped nodes; both are regenerated from out/atlas_SL_A10.parquet (151 STABLE, 59 LONG-LIVED, 62 family keys). Also
 corrected: the higher-e group has 16 (not 17) binaries STABLE from both crossings; LAUNCH_FACTS gives the pooled control
 median (6.4); REPORT notes that the intermediate out/atlas_a10_all.parquet predates the cyclic counter. No result changes.
+
+## A12 (2026-12-14): HD 18195 (3,4) cycler confirmed linearly stable; (m,n) cycler notation adopted (v1.0.2)
+
+1. **HD 18195 `(3,4)` control amended.** Dr. Shane Ross (Virginia Tech) shared the initial conditions for his HD 18195 `(3,4)`
+   cycler (`x0 = -0.8716723892202598, vy0' = 0.11057742936958961` at `mu = 0.175379, e = 0.08912617510407744`, `f0 = 0`, `N = 2`
+   binary orbits = `202.73 d`). Independent verification (`scripts/21_hd18195_ross_cycler_A12.py`,
+   `out/hd18195_ross_cycler_A12.json`) confirms it is linearly stable in 3D (`closure = 8.19e-12`, `k1 = 1.8714, k2 = 0.6881,
+   tr Z = -1.8025`), satisfies A8 switching with `(3,4)` loops, survives 10,000 binary periods across all 4 perturbed copies
+   from both symmetric crossings, and survives full planar three-body integration with an Earth-mass planet (`eps = 1.96e-6`,
+   verified over 8 and 50 cycler loops). The same holds at our rounded DR4 nominal elements (`mu = 0.1754, e = 0.0892`, refined
+   `x0 = -0.87186723, vy0' = 0.11092576`, `closure = 7.63e-12`, `k1 = 1.8881, k2 = 0.6432, tr Z = -1.7997`, 4/4 copies survive
+   10,000 binary periods from both crossings).
+2. **Eccentricity-fold explanation.** Fine continuation (`de = 1e-4`) at `mu = 0.175379` confirms Dr. Ross's explanation: the
+   stable `(3,4)` branch sits next to a fold in eccentricity (just below `e = 0.089126`) with a stable band only `~0.0006` wide
+   (`e in [0.089126, 0.089726]`, `~0.001` scale), which is why our earlier `900 x 700` control grid and `de = 0.02` atlas steps
+   converged to nearby unstable roots instead.
+3. **Cycler notation.** Following Dr. Ross's note, cycler loop counts in documentation are written in parentheses `(m,n)`
+   (e.g. `(3,4)`, `(4,5)`, `(5,5)`, `(10,10)`, `(11,12)`), reserving `m:n` for orbital period resonances (e.g. `2:1` binary
+   period ratio for the `(3,4)` cycler). Existing CSV/parquet column strings from v1.0.1 are left untouched for reproducibility.
+4. **Catalog unchanged.** The 151 atlas STABLE nodes, 224 verified rows / 198 DR4 binaries, 142 headline binaries, and model-HZ
+   results are unchanged. Dr. Ross's private code archive is not included in the repository.

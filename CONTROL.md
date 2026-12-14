@@ -1,13 +1,44 @@
-# Control: HD 18195 (Gaia DR3/DR4 5079466201014220160), run 2026-12-12
+# Control: HD 18195 (Gaia DR3/DR4 5079466201014220160), run 2026-12-12, amended 2026-12-14 (A12)
 
 DR4 AstroSpectroSB1: P = 101.363 d, e = 0.0892, M1 = 1.258, M2 = 0.268 Msun -> mu = 0.1754.
-Ross's 203 d = 2 P_bin (202.73 d).
+Ross's 203 d = 2 P_bin (202.73 d, a 2:1 binary period ratio).
+
+## Amendment A12 (2026-12-14): Stable HD 18195 (3,4) cycler confirmed
+
+Following release v1.0.1, Dr. Shane Ross (Virginia Tech) shared the exact initial conditions for his HD 18195 `(3,4)` cycler
+(loop counts written in parentheses per astrodynamics cycler convention; `m:n` denotes an orbital period resonance, whereas this
+orbit's period ratio with the binary is `2:1`). Independent verification in our own ERTBP integrator and full planar three-body
+integrator (`scripts/21_hd18195_ross_cycler_A12.py`, output `out/hd18195_ross_cycler_A12.json`) **confirms that Dr. Ross's
+HD 18195 `(3,4)` cycler is linearly stable** and survives 10,000 binary periods:
+
+- **At Dr. Ross's exact parameters** (`mu = 0.175379, e = 0.08912617510407744, f0 = 0, x0 = -0.8716723892202598, vy0' = 0.11057742936958961`):
+  - One-period (`f = 4 pi`) closure: **`8.19e-12`** in `scripts/ertbp.py` (`1.25e-10` in DOP853).
+  - Linear stability: **`k1 = 1.8714`**, **`k2 = 0.6881`**, vertical trace **`tr Z = -1.8025`** (all strictly inside `(-2, 2)`,
+    `|lambda|_max = 1.0000000001`).
+  - Loop counts: rotating-frame windings `3.00` around star A, `4.00` around star B; A8 per-visit counts `(3,4)` in both
+    synodic and inertial frames (`switch_A8 = True`).
+  - Perturbed survival (`1e-6` offsets, 4 copies): **all 4/4 survive 10,000 binary periods** from BOTH symmetric crossings
+    (`f0 = 0` and the half-period crossing `f = 2 pi`).
+  - Full planar three-body integration with an Earth-mass planet (`eps = 1.96e-6`, DOP853): survives cleanly over 8 cycler loops
+    (16 binary orbits, 1,622 days; closest approach `0.1192 a` to star A, `0.0230 a` to star B) and over 50 cycler loops
+    (100 binary orbits, 10,136 days; `0.1193 a` to A, `0.0230 a` to B).
+- **At our rounded DR4 nominal elements** (`mu = 0.1754, e = 0.0892`, seeded from `x0 = -0.87187, vy0' = 0.11093` and refined
+  to `x0 = -0.8718672275760249, vy0' = 0.11092575913935387`):
+  - Closure **`7.63e-12`**, **`k1 = 1.8881, k2 = 0.6432, tr Z = -1.7997`**, A8 counts `(3,4)`, and **all 4/4 perturbed copies
+    survive 10,000 binary periods** from both symmetric crossings.
+- **Why our earlier v1.0.1 coarse grid missed it:** Continuation in `e` at `de = 1e-4` at `mu = 0.175379` confirms Dr. Ross's
+  explanation: the stable `(3,4)` branch sits immediately next to a fold in eccentricity (just below `e = 0.089126`), with a
+  linearly stable band only `~0.0006` wide (`e in [0.089126, 0.089726]`, `~0.001` scale). Our earlier `900 x 700` control grid
+  and `de = 0.02` atlas step were far coarser than this fold window, so shooting seeds converged to nearby unstable roots instead.
+
+The earlier v1.0.1 grid-search record is kept below for transparency.
+
+---
 
 Search: exact (mu, e), N = 1, 2, f0 = 0 and pi, grid 900 x 700 over x0 in [-2, 2.2] and vy0 in [-4.5, 4.5].
 Code: scripts/01b_control_fine.py. Output: out/control_hd18195_fine.csv.
 
-
-## Result under A8 (per-visit circuits; this is the current reading)
+## Earlier v1.0.1 coarse-grid result under A8 (superseded on HD 18195 stability by A12 above)
 
 Recount of the same 431 records with scripts/13_reclassify_A8.py (out/control_hd18195_A8.csv): 38 records switch under A8
 (>= 1 whole rotating-frame circuit around each star within a visit).

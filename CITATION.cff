@@ -9,14 +9,18 @@ abstract: >-
   masses. 151 stable switching orbit nodes were found (binary eccentricity up to
   0.10); 224 orbits in 198 DR4 binaries remain stable and clear of both stars
   when recomputed at the binaries' own nominal elements, 142 of the binaries
-  with a fitted eccentricity consistent with 0.02 or less. The HD 18195 control
-  (Ross's 3:4, 203-day example) has 3:4 orbits, all unstable among those found.
-  Idea: Shane Ross. Produced by AI agents under the author's direction and
-  checked by a blind clean-room referee. Not peer-reviewed. Hypothetical orbits;
-  no planet is claimed.
+  with a fitted eccentricity consistent with 0.02 or less. In v1.0.2 (A12),
+  following initial conditions shared by Dr. Shane Ross (Virginia Tech), the
+  HD 18195 (3,4) cycler (203-day period, 2:1 binary period ratio) is confirmed
+  linearly stable (k1 = 1.8714, k2 = 0.6881, tr Z = -1.8025; survives 10,000
+  binary periods and full three-body Earth-mass integration), sitting inside a
+  narrow ~0.001 eccentricity-fold window missed by the earlier coarse grid.
+  Idea and HD 18195 initial conditions: Dr. Shane Ross. Produced by AI agents
+  under the author's direction and checked by a blind clean-room referee. Not
+  peer-reviewed. Hypothetical orbits; no planet is claimed.
 type: dataset
 repository-code: "https://github.com/rpinho/gaia-dr4-switching-orbits"
-version: 1.0.1
+version: 1.0.2
 authors:
   - family-names: Pinho
     given-names: Ricardo

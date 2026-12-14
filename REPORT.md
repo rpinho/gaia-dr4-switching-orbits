@@ -18,7 +18,8 @@ in PRIOR_ART.md.
 ## Method
 
 The analysis was frozen in FREEZE.md. Changes are recorded in AMENDMENTS.md: A1-A9 were made during the run, A10 after
-referee round 1 and A11 after round 2. All are post-result corrections; the chronology is self-reported.
+referee round 1, A11 after round 2, and A12 in v1.0.2 (2026-12-14) after Dr. Shane Ross shared his HD 18195 `(3,4)` cycler
+initial conditions. All are post-result corrections; the chronology is self-reported.
 
 - **Model.** Planar elliptic restricted three-body problem in pulsating rotating coordinates, with the binary true anomaly f as
   the independent variable, plus the vertical variational equation. Mass ratio mu = M2/(M1+M2) <= 0.5.
@@ -32,14 +33,16 @@ referee round 1 and A11 after round 2. All are post-result corrections; the chro
   - Within each visit we add up the signed winding around that visit's star while the particle is inside its lobe, clipped
     to the lobe.
   - Whole rotating-frame turns per visit are summed over a period. A switching orbit needs at least one around each star.
-    An n:m label is a sum over visits: a 10:10 orbit, for example, alternates B, A, B, A with about 6 and 5 turns per visit.
-    It need not make n loops in one uninterrupted stretch.
+    Following standard astrodynamics cycler notation (A12, noted by Dr. Shane Ross), loop counts are written in parentheses
+    `(m,n)` (whereas `m:n` denotes an orbital period resonance; e.g., the HD 18195 `(3,4)` cycler has a `2:1` binary period
+    ratio). An `(m,n)` label is a sum over visits: a `(10,10)` orbit, for example, alternates B, A, B, A with about 6 and 5
+    turns per visit. It need not make `m` loops in one uninterrupted stretch.
   - Loops are reported three ways:
-    - inertial per-visit counts (the FREEZE §3 frame, n:m below);
+    - inertial per-visit counts (the FREEZE §3 frame, `(m,n)` below);
     - rotating-frame per-visit counts;
     - Ross & Roberts-Tsoukkas's directed section crossings ("Ross counts"), counted once per period on a half-open window
-      (A11). Their convention is meant for prograde cyclers; one STABLE node gives Ross 1:0.
-  - The three often differ. For example, the stable mu = 0.16 orbit is inertial 3:4, rotating 2:3, Ross 3:4.
+      (A11). Their convention is meant for prograde cyclers; one STABLE node gives Ross `(1,0)`.
+  - The three often differ. For example, the stable mu = 0.16 orbit is inertial `(3,4)`, rotating `(2,3)`, Ross `(3,4)`.
   - Counts whose per-visit winding lies within 0.01 turn of an integer are flagged.
 - **Stability.**
   - STABLE: linearly stable, meaning the non-trivial Broucke indices satisfy |k| < 2 and the vertical trace |tr Z| < 2, with
@@ -89,30 +92,35 @@ The 151 STABLE nodes sit at 114 distinct grid positions, with mu 0.07-0.50. 139 
 e = 0.10. This describes the roots we found from our seeds; it is not a proven upper limit on eccentricity. The table has 59
 LONG-LIVED switching nodes. The atlas files hold 720,771 stored rows, including repeats, untested rows and 8,805 closures
 above 1e-6, so they are not a denominator of distinct switching orbits.
-- Inertial n:m among STABLE nodes: 5:5 (54), 4:5 (47), 10:10 (13), 4:3 and 3:3 (7 each), 5:6 (6), 3:4 and 7:8 (4 each), and a
+- Inertial `(m,n)` among STABLE nodes: `(5,5)` (54), `(4,5)` (47), `(10,10)` (13), `(4,3)` and `(3,3)` (7 each), `(5,6)` (6), `(3,4)` and `(7,8)` (4 each), and a
   few others.
-- Ross counts for the same nodes: 4:6 (75), 4:5 (22), 4:4 (16), 8:12 (13), 3:6 (8), 3:4 (4), and others.
+- Ross counts for the same nodes: `(4,6)` (75), `(4,5)` (22), `(4,4)` (16), `(8,12)` (13), `(3,6)` (8), `(3,4)` (4), and others.
 - 151 is a count of binary-phase periods (the first joint return of particle and binary). At e = 0 the rotating flow is
   autonomous, and the round-2 referee found one STABLE N=3 node (mu = 0.44) whose rotating orbit already closes after 1.5
-  binary periods (2:2 inertial on that primitive cycle). No verified circular row has such a fractional return.
+  binary periods (`(2,2)` inertial on that primitive cycle). No verified circular row has such a fractional return.
 - Map: out/fig_atlas_map.png. Family labels (seed keys, not proven connected families): out/families.csv.
   out/atlas_a10_all.parquet is the intermediate table from script 16 and carries the counts from before the A11b cyclic
   reset; script 16b recounts every retained node with the current counter, and the final tables use those counts.
 
-## Control: HD 18195 (passes on existence)
+## Control: HD 18195 (confirmed linearly stable, A12)
 
-The DR4 AstroSpectroSB1 solution gives P = 101.363 d, e = 0.0892 and mu = 0.1754.
-- Among 431 minimal-period records found at its elements, period-2 (202.7 d) switching orbits with {3, 4} loops exist:
-  three by inertial counts and two by rotating counts.
-- All 38 A8 switching records found there are linearly unstable: the largest |k| runs from 9.3 to 2.9e6. All 152 perturbed
-  copies are lost before 1,000 binary periods, between 1.2 and 188 (median of the per-record median lifetimes 6.6;
-  out/control_hd18195_A8_survival.csv). The
-  referee matched 34 pairs related by phase, so these are at most 37 distinct switching curves.
-- No STABLE switching node was retained near its (mu, e).
-- We found a STABLE inertial 3:4 period-2 orbit at mu = 0.16, e = 0. The round-1 referee also found a stable inertial 3:4 at
-  mu = 0.20, e = 0.10.
-- So, among the roots we found, HD 18195's own 3:4 orbits are unstable while stable 3:4 orbits exist elsewhere in (mu, e). We
-  do not claim that eccentricity alone breaks it, and Ross's exact trajectory is not specified by his post.
+The DR4 AstroSpectroSB1 solution gives P = 101.363 d, e = 0.0892 and mu = 0.1754 (`2 P_bin = 202.73 d`, a `2:1` binary period ratio).
+- **A12 (2026-12-14) — Dr. Shane Ross's `(3,4)` cycler confirmed linearly stable:** Following release v1.0.1, Dr. Shane Ross
+  (Virginia Tech) shared his HD 18195 `(3,4)` cycler initial conditions (`x0 = -0.8716723892202598, vy0' = 0.11057742936958961`
+  at `mu = 0.175379, e = 0.08912617510407744`, `f0 = 0`, `N = 2`). Independent integration (`scripts/21_hd18195_ross_cycler_A12.py`,
+  `out/hd18195_ross_cycler_A12.json`) confirms it is linearly stable in-plane and out-of-plane (`closure = 8.19e-12`,
+  `k1 = 1.8714, k2 = 0.6881, tr Z = -1.8025`), satisfies A8 switching with `(3,4)` loops, survives 10,000 binary periods across
+  all 4 perturbed copies from both symmetric crossings, and survives full planar three-body integration with an Earth-mass planet
+  (`eps = 1.96e-6`, verified over 8 and 50 cycler loops). At our rounded DR4 nominal elements (`mu = 0.1754, e = 0.0892`, refined
+  from `x0 = -0.87187, vy0' = 0.11093` to `x0 = -0.87186723, vy0' = 0.11092576`), it likewise closes to `7.63e-12`, is linearly
+  stable in 3D (`k1 = 1.8881, k2 = 0.6432, tr Z = -1.7997`), and survives 10,000 binary periods from both symmetric crossings.
+- **Why the earlier v1.0.1 coarse grid missed it:** Fine continuation (`de = 1e-4` at `mu = 0.175379`) confirms Dr. Ross's
+  explanation: the stable `(3,4)` branch sits right next to a fold in eccentricity (just below `e = 0.089126`) where the stable
+  band is only `~0.0006` wide (`e in [0.089126, 0.089726]`, `~0.001` scale). Our earlier `900 x 700` control grid and `de = 0.02`
+  atlas steps therefore converged to 38 nearby unstable switching roots instead (`|k|` from 9.3 to 2.9e6; perturbed copies lost
+  in 1.2–188 binary periods, median 6.6; `out/control_hd18195_A8_survival.csv`).
+- Additional stable `(3,4)` period-2 orbits exist elsewhere in `(mu, e)` (e.g., `mu = 0.16, e = 0` in our atlas and `mu = 0.20,
+  e = 0.10` found by the round-1 referee).
 
 See CONTROL.md.
 
@@ -152,7 +160,7 @@ See CONTROL.md.
     radii.
   - DR4 subtypes (rows): 138 Elliptical, 57 Circular, 29 OrbitalAlternative with no subtype. 171 of the 198 verified sources
     have more than one DR4 orbit solution; we use the one behind the Gaia masses.
-  - Inertial n:m (rows): 4:5 (130), 5:5 (58), 10:10 (10), 3:4 (8), 5:6 (7), 3:3 (6), 6:8 (2), and one each of 4:4, 6:6 and 11:12.
+  - Inertial `(m,n)` (rows): `(4,5)` (130), `(5,5)` (58), `(10,10)` (10), `(3,4)` (8), `(5,6)` (7), `(3,3)` (6), `(6,8)` (2), and one each of `(4,4)`, `(6,6)` and `(11,12)`.
   - 106 verified rows have a per-visit winding within 0.01 turn of an integer (a sensitivity flag, not an error estimate).
   - **Starting-point test (A11b).** Each orbit crosses the symmetry line twice per period. Survival is classified from the
     crossing farther from both stars (95 of 466 rows use the half-period crossing). The other crossing is run with the same
@@ -183,26 +191,26 @@ survive all four 10^4-period copies.
 
 | Pick | Gaia DR4 source_id | d (pc) | G | DR4 solution | e (DR4 +- 1 sigma) | P_bin (d) | orbit (inertial; Ross) | period (d) | class | model HZ time (both lit) | model S range (S_sun) | REBOUND 1,000 P_bin | tilt ~1 deg |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| headline group: closest | 6609340148918886144 | 34 | 10.0 | AstroSpectroSB1, Elliptical, sig 90 | 0.018 +- 0.010 | 54.7 | 4:5; 4:6 | 109 | STABLE | 0% (0%) | 2.96-463 | survived, MEGNO 2.0 | survives |
-| headline group: brightest | 3882523343207286144 | 138 | 6.4 | AstroSpectroSB1, Elliptical, sig 62 | 0.011 +- 0.003 | 103.5 | 4:5; 4:6 | 207 | STABLE | 0% (0%) | 74.14-13,104 | survived, MEGNO 2.0 | survives |
-| headline group: most loops (n+m) | 65074286452776448 | 217 | 14.6 | OrbitalAlternative, sig 7 | 0 +- 0.0115 | 4452.6 | 10:10; 8:12 | 17,810 | STABLE | 1% (3%) * | 0.00-1 | survived, MEGNO 4.5 | survives |
-| headline group: most time in model HZ | 156986384725473152 | 125 | 12.0 | AstroSpectroSB1, Elliptical, sig 809 | 0.021 +- 0.002 | 677.2 | 4:5; 4:6 | 1,354 | STABLE | 61% (61%) | 0.34-98 | survived, MEGNO 2.0 | survives |
-| ROBUST rows, FREEZE rule: closest (e = 0) | 2168493842042327296 | 56 | 16.6 | OrbitalAlternative, sig 9 | 0 +- 0.0006 | 7.3 | 5:5; 4:5 | 15 | STABLE | 28% (0%) * | 0.28-548 | survived, MEGNO 3.8 | survives |
-| ROBUST rows, FREEZE rule: brightest (e = 0) | 790631156243014272 | 214 | 9.3 | Orbital, Circular, sig 152 | 0, not fitted | 214.9 | 10:10; 8:12 | 860 | STABLE | 0% (0%) | 5.10-1,200 | survived, MEGNO 4.9 | survives |
-| ROBUST rows, FREEZE rule: most loops (e = 0) | 2378292068046417024 | 110 | 11.5 | Orbital, Circular, sig 96 | 0, not fitted | 74.7 | 10:10; 8:12 | 299 | STABLE | 6% (0%) * | 0.89-175 | survived, MEGNO 4.6 | survives |
-| exact LONG-LIVED rows: nearest | 2892857222015436160 | 122 | 11.6 | AstroSpectroSB1, Elliptical, sig 1286 | 0.023 +- 0.001 | 1393.7 | 4:5; 4:6 | 2,787 | LONG-LIVED | 36% (36%) | 0.14-40 | survived, MEGNO 15.6 | lost at 826 P_bin |
-| fitted e above 0.02: highest e | 903119407739469696 | 191 | 8.3 | AstroSpectroSB1, Elliptical, sig 65 | 0.108 +- 0.027 | 771.5 | 3:4; 4:4 | 1,543 | STABLE | 0% (0%) | 1.19-157 | survived, MEGNO 2.0 | survives |
+| headline group: closest | 6609340148918886144 | 34 | 10.0 | AstroSpectroSB1, Elliptical, sig 90 | 0.018 +- 0.010 | 54.7 | (4,5); (4,6) | 109 | STABLE | 0% (0%) | 2.96-463 | survived, MEGNO 2.0 | survives |
+| headline group: brightest | 3882523343207286144 | 138 | 6.4 | AstroSpectroSB1, Elliptical, sig 62 | 0.011 +- 0.003 | 103.5 | (4,5); (4,6) | 207 | STABLE | 0% (0%) | 74.14-13,104 | survived, MEGNO 2.0 | survives |
+| headline group: most loops (m+n) | 65074286452776448 | 217 | 14.6 | OrbitalAlternative, sig 7 | 0 +- 0.0115 | 4452.6 | (10,10); (8,12) | 17,810 | STABLE | 1% (3%) * | 0.00-1 | survived, MEGNO 4.5 | survives |
+| headline group: most time in model HZ | 156986384725473152 | 125 | 12.0 | AstroSpectroSB1, Elliptical, sig 809 | 0.021 +- 0.002 | 677.2 | (4,5); (4,6) | 1,354 | STABLE | 61% (61%) | 0.34-98 | survived, MEGNO 2.0 | survives |
+| ROBUST rows, FREEZE rule: closest (e = 0) | 2168493842042327296 | 56 | 16.6 | OrbitalAlternative, sig 9 | 0 +- 0.0006 | 7.3 | (5,5); (4,5) | 15 | STABLE | 28% (0%) * | 0.28-548 | survived, MEGNO 3.8 | survives |
+| ROBUST rows, FREEZE rule: brightest (e = 0) | 790631156243014272 | 214 | 9.3 | Orbital, Circular, sig 152 | 0, not fitted | 214.9 | (10,10); (8,12) | 860 | STABLE | 0% (0%) | 5.10-1,200 | survived, MEGNO 4.9 | survives |
+| ROBUST rows, FREEZE rule: most loops (e = 0) | 2378292068046417024 | 110 | 11.5 | Orbital, Circular, sig 96 | 0, not fitted | 74.7 | (10,10); (8,12) | 299 | STABLE | 6% (0%) * | 0.89-175 | survived, MEGNO 4.6 | survives |
+| exact LONG-LIVED rows: nearest | 2892857222015436160 | 122 | 11.6 | AstroSpectroSB1, Elliptical, sig 1286 | 0.023 +- 0.001 | 1393.7 | (4,5); (4,6) | 2,787 | LONG-LIVED | 36% (36%) | 0.14-40 | survived, MEGNO 15.6 | lost at 826 P_bin |
+| fitted e above 0.02: highest e | 903119407739469696 | 191 | 8.3 | AstroSpectroSB1, Elliptical, sig 65 | 0.108 +- 0.027 | 771.5 | (3,4); (4,4) | 1,543 | STABLE | 0% (0%) | 1.19-157 | survived, MEGNO 2.0 | survives |
 
 
 \* Gaia mass solution ORBITAL_* with both G-band flux-ratio bounds 0: model flux switches off Gaia's secondary. For the
 ROBUST closest pick (2168493842042327296) Gaia's m2 > m1, so the dark star is our more massive star A; with it dark the orbit
 spends 28% of its time in the model HZ, and 0% with both lit.
 
-- The headline "most loops" pick (65074286452776448, a 10:10 with a 17,810-day period) uses a low-significance
+- The headline "most loops" pick (65074286452776448, a `(10,10)` with a 17,810-day period) uses a low-significance
   OrbitalAlternative solution (significance 7) with a zero eccentricity estimate.
 - The ROBUST closest pick is a low-significance OrbitalAlternative solution with mass flag A, and its clearance from star B is
   2.08 stellar radii.
-- The 10:10 picks sit near the vertical-stability boundary (|tr Z| about 1.998). Each 10:10 alternates B, A, B, A with about
+- The `(10,10)` picks sit near the vertical-stability boundary (|tr Z| about 1.998). Each `(10,10)` alternates B, A, B, A with about
   6 and 5 turns per visit.
 - The LONG-LIVED pick lost one of four copies in the round-2 referee's independent run (at 6,381 periods) and none in ours: its
   survival is sensitive.
@@ -210,7 +218,7 @@ spends 28% of its time in the model HZ, and 0% with both lit.
 - The tilt test is one supplementary run per pick: v_z = 0.0175 |v| is added and the height is sampled 20 times per binary
   period.
 
-Animations are in out/anim/: the nine picks, the HD 18195 3:4 control (unstable), and the stable 3:4 at mu = 0.16, e = 0.
+Animations are in out/anim/: the nine picks, an unstable HD 18195 `(3,4)` root from the v1.0.1 coarse grid, and the stable `(3,4)` at mu = 0.16, e = 0.
 Frames are uniform in binary true anomaly, not time, and the sky panels are illustrative.
 
 ## Limitations
@@ -241,7 +249,9 @@ Yes, within these limits.
   at e up to 0.10.
 - Their map onto Gaia DR4 binaries: 224 orbit rows (198 binaries) verified at the binaries' own nominal elements, 142 of the
   binaries with a fitted eccentricity consistent with 0.02 or less.
-- The finding that HD 18195's own 3:4 orbits are unstable among the roots we found.
+- Independent confirmation (A12) that Dr. Shane Ross's HD 18195 `(3,4)` cycler is linearly stable in 3D and survives 10,000
+  binary periods and full three-body Earth-mass integration, sitting in a `~0.0006` eccentricity-fold window missed by coarse
+  grid shooting.
 
 Stable cyclers in the circular problem are Ross & Roberts-Tsoukkas's result. Applying cycling orbits to individual DR4 binaries
 starts with Ross's own posts. This is numerical evidence in a restricted model, independently spot-checked by a referee. It is
@@ -262,6 +272,7 @@ python scripts/07_catalog.py && python scripts/17_exact_A10.py && python scripts
 python scripts/19_precision_A10.py && python scripts/18_picks_A10.py && python scripts/18b_report_table.py
 python scripts/09_animate.py out/anim/picks_A10.json
 python scripts/08_rebound_check.py
+python scripts/21_hd18195_ross_cycler_A12.py
 ```
 
 11_exact.py, 12_top.py and 15_showcase.py are the superseded pre-A10 versions, kept for the record. Compute: the atlas took
